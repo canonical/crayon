@@ -171,8 +171,7 @@ UNIT_ID_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 ALWAYS_RUN_CHECKS = 2
 
 # Contract §5.4's H set — the events that count as "something was recorded" between two
-# generations, and (minus `signoff`) the events that can be pending at a seal.
-H_KINDS = ("steering", "review", "signoff")
+# generations — admits a review only with one of these verdicts; `_is_h` names the rest.
 H_REVIEW_VERDICTS = ("fix", "redraft")
 
 # An ABSOLUTE path of two or more segments, at a word boundary — the shape the Sphinx

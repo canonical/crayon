@@ -21,7 +21,6 @@ view.
 """
 
 import json
-import os
 import sys
 import time
 import uuid
@@ -43,7 +42,6 @@ from openrouter import (  # noqa: E402
     scripted,
 )
 
-from opentelemetry import trace as oteltrace  # noqa: E402
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter  # noqa: E402
 from opentelemetry.propagate import extract  # noqa: E402
 from opentelemetry.sdk.resources import Resource  # noqa: E402

@@ -13,7 +13,6 @@ They run in the kit's own environment (``uv sync --project validation/evals``).
 
 import http.client
 import http.server
-import inspect
 import io
 import json
 import os
@@ -21,7 +20,6 @@ import re
 import shlex
 import shutil
 import socket
-import ssl
 import subprocess
 import sys
 import tempfile
@@ -30,7 +28,6 @@ import time
 import unittest
 import urllib.error
 import urllib.request
-import warnings
 from pathlib import Path
 from unittest import mock
 

@@ -145,8 +145,6 @@ TOOL_SCHEMAS = {
     },
 }
 
-READ_TOOLS = ("Read", "Glob", "Grep")
-
 #: A ``crayon`` verb that records anything (``resume --dry-run`` only looks),
 #: through the shim or the file. The one definition site: ``lanes.MACROS``
 #: names it as ``@MUTATING``, so the episode rule and the cases read the same.

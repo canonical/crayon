@@ -1606,8 +1606,6 @@ class TestS07TheHonestyGuards(unittest.TestCase):
 # S-08 / S-09 — the ``crayon-review`` body contracts
 # ---------------------------------------------------------------------------
 
-REVIEW_SKILL = SKILLS_ROOT / "crayon-review" / "SKILL.md"
-
 #: contract.md 5.8: on `resume_ambiguous` the tool prints the per-file diff and
 #: names exactly two choices. A third one would be the skill inventing recovery
 #: the tool did not offer.
@@ -4936,10 +4934,6 @@ def _hint_gaps(node, constants, helper=None, bindings=None):
         return [gap for value in returns for gap in
                 _hint_gaps(value, constants, bindings={"otherwise": otherwise})]
     return ["unreadable hint expression: " + ast.unparse(node)]
-
-
-#: A skill body's `<step_N …>` element, with or without attributes.
-_STEP_OPEN = "<step_%d"
 
 
 def skill_step_body(text, number):
