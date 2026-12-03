@@ -9,6 +9,10 @@ significance still have one order a reader can predict.
 
 ## [Unreleased]
 
+Nothing unreleased.
+
+## [0.3.0] - 2026-12-03
+
 dogen is now crayon. The command is `crayon` (the file `crayon.py`), the skills are
 `crayon-onboard`, `crayon-fetch`, `crayon-plan`, `crayon-write` and `crayon-review`, the record
 lives under `.crayon/`, the commit trailers are `Crayon-*`, the variables are `CRAYON_*`, and the
