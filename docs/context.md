@@ -47,9 +47,11 @@ the file and records the path as the source.
 [Code to docs mapper](https://code.launchpad.net/code-to-docs-mapper) produces a deterministic
 map and the gaps derived from it. It reads the code and the docs from two collections in a
 vector database built with [Wide scope RAG](https://code.launchpad.net/wide-scope-rag). crayon
-neither depends on nor understands either tool. Record their output with `/crayon-fetch`, so it
-carries a digest. Without a map, `/crayon-plan` reads the sources around the page for one
-planning session instead (see below), which is less repeatable.
+neither depends on nor runs either tool. Generate the map and gaps before planning and record
+them with `/crayon-fetch`, so they carry digests. `/crayon-plan` reads the recorded map and
+gaps when present; it does not generate or refresh them. Without a map, planning can still
+read the relevant sources and nearby pages. The dynamic grounding option below is a separate
+choice for missing onboarding context, not a mapping step.
 
 ## When they are missing
 
