@@ -46,8 +46,9 @@ can do this by hand in a few commands, or run the installer, `install.sh`.
 
 3. Install the skills. Choose one place.
 
-   In your docs repository (recommended). The skills travel with the repository, and your
-   collaborators get the same version:
+   At the Git root of your docs repository (recommended). Use the standalone docs repository
+   or the product repository containing the docs, not its `docs/` subdirectory. The skills
+   travel with the repository, and your collaborators get the same version:
 
    ```bash
    cd /path/to/your-docs-repo
@@ -101,7 +102,8 @@ can do this by hand in a few commands, or run the installer, `install.sh`.
 
 ## Install with the script
 
-The installer does the same steps as the manual install. Run it from your docs repository:
+The installer does the same steps as the manual install. Run it from the Git root of the
+repository that will hold the draft:
 
 ```bash
 cd /path/to/your-docs-repo

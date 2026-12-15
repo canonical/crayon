@@ -42,7 +42,9 @@ Run these commands in a terminal.
    export PATH="$HOME/.local/bin:$PATH"
    ```
 
-3. Go to your docs repository and copy the skills into it:
+3. From the Git root of the repository that will hold the draft, copy the skills.
+   Use the standalone docs repository if your docs live separately, or the product
+   repository if it holds both code and docs. Do not use its `docs/` subdirectory:
 
    ```bash
    cd /path/to/your-docs-repo
@@ -63,8 +65,8 @@ Run these commands in a terminal.
    ```
 
 **Or use the installer.** After step 1, you can also run the installer instead of steps 2–5.
-You'll need to verify the scope of the installation - project or global, the location of the
-docs repository, and where the crayon executable should be installed.
+Start the installer from the same Git root. It asks whether to install the skills
+for this project or globally, which repository to use, and where to put the executable.
 
 ```bash
 cd /path/to/your-docs-repo
@@ -75,12 +77,17 @@ For global skills, other folders and uninstalling, see [`docs/install.md`](docs/
 
 ## Use
 
-Open your coding agent in the docs repository. Run the skills in this order:
+Before running any skills, [create a branch from `main`](#use-a-separate-branch).
+Run crayon on that branch, not on `main`. Open your coding agent at the Git root
+of the docs repository and run the skills in this order:
 
 1. `/crayon-onboard`: Run once per repository, optional. It reads your existing docs and code, and
    records your style, terms, and structure. These will guide the other skills.
-2. `/crayon-plan`: Helps you define the requirements for the page you need by asking you a series
-   of questions. Approve the final plan to move to the drafting stage.
+2. `/crayon-plan`: If you know what to draft, tell it the page or change, who it is
+   for, and where to find the facts. If you want suggestions, point it at a change
+   or feature and ask what needs documenting. It recommends a page or explains why
+   no change is needed. To turn a suggestion into a plan, explicitly ask it to
+   declare the unit. Approve the settled plan before drafting.
 3. `/crayon-write`: this skill drafts the page. For action-oriented docs, i.e., tutorials and how-tos,
    it runs each step first and creates drafts based on the actual output.
 4. `/crayon-review`: Reads the draft and identifies errors/issues. You can accept the draft as-is, say
@@ -92,14 +99,18 @@ The accepted draft is saved under `docs/`. Each of the four steps is a local git
 If your style guide, glossary, or other useful context is outside the repository, for example at a URL,
 run `/crayon-fetch` and give it the location.
 
+The product code can live in the docs repository or in a separate checkout. A plan's
+recorded source files must be inside the docs repository. If the code is elsewhere,
+give your agent the checkout or URL and revision. Use `/crayon-fetch` for context
+derived from that material; external references are not local plan source files.
+
 If you stop in the middle, run the same skill again. It finds where you stopped and continues.
 
 ## Use a separate branch
 
-crayon's commits also store a record of how the page was made. It's cleaner to keep that record off your
-main branch:
+crayon commits both the draft and its provenance. Keep that record off `main`:
 
-1. Before you start, create a branch for crayon, for example `git switch -c crayon/my-page`.
+1. Create a branch from `main` before running any skills, for example `git switch -c crayon/my-page main`.
 2. When the page is accepted, create a new branch from `main`. Copy only the page file to it,
    commit it and open the pull request from that branch.
 3. Do not merge or delete the crayon branch. It keeps the full record of the page.
@@ -133,16 +144,13 @@ If you're not a technical author, ask one to review the page before you merge it
 > embedding model. It should **not** be used for code or documentation that is
 > not public.
 
+You do not need a map to start. If you want one, generate it separately and record it
+with `/crayon-fetch` **before** running `/crayon-plan`. Planning reads the map to find
+relevant sources and existing pages; it does not generate or update it. If you choose
+dynamic grounding when onboarding context is missing, planning reads the relevant
+code and docs for that intake without saving a map.
 
-`/crayon-plan` can perform a live crawl of the code to extract information relevant to a draft. This
-approach doesn't create any lasting artifacts, but may have limited capacity in a large code base.
-
-An alternative approach is to have a `code-to-docs-map.md` file in the same `context` folder that holds
-the artifacts produced by the `/crayon-onboard` skill. The map is supposed to guide the skills towards
-the relevant parts of the code while filtering out the unnecessary parts. Use the script provided in
-the [Code to docs mapper](https://launchpad.net/code-to-docs-mapper). **Note** that this requires
-a [Chromadb vector database](https://launchpad.net/wide-scope-rag) with separate collections for your
-code and existing docs.
+See [Context files](docs/context.md#producing-them) for the mapper and its prerequisites.
 
 ## Documentation
 
